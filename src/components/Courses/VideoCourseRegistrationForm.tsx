@@ -229,12 +229,14 @@ export default function VideoCourseRegistrationForm() {
             </h3>
             <p className="text-base sm:text-lg text-[#5f6b74] max-w-sm">
               თქვენი განაცხადი მიღებულია — ჩვენ მალევე დაგიკავშირდებით.
+              იქამდე გაიარეთ ჩვენი დონის ტესტი.
             </p>
             <Link
-              href="/courses/video-course"
+              href="/language-test"
+              style={{ fontFeatureSettings: "'case' on" }}
               className="px-7 py-3 mt-2 text-[15px] font-bold rounded-xl text-[#fff] bg-lingo-green hover:bg-[#2b904a]"
             >
-              კურსის გვერდზე დაბრუნება
+              დონის ტესტის გაკეთება
             </Link>
           </div>
         ) : (
