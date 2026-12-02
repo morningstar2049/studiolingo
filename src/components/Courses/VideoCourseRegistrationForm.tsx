@@ -74,6 +74,19 @@ const fields: Field[] = [
     label: "რისთვის გსურთ ინგლისურის სწავლა?",
     type: "text",
   },
+  {
+    id: "entry.1591540963",
+    label: "საიდან შეიტყვეთ ილიკოს ვიდეო კურსის შესახებ?",
+    type: "select",
+    options: [
+      "Facebook",
+      "Instagram",
+      "Tiktok",
+      "Youtube",
+      "Google",
+      "სხვამ მირჩია",
+    ],
+  },
 ];
 
 const AGE_ID = "entry.1980721519";
