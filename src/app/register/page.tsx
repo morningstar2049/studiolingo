@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PiBackpackBold, PiBriefcaseBold } from "react-icons/pi";
+import { PiBackpackBold, PiBriefcaseBold, PiPlayCircleBold } from "react-icons/pi";
 import { AiOutlineArrowRight } from "react-icons/ai";
 
 const title = "რეგისტრაცია | Studio Lingo";
 const description =
-  "დარეგისტრირდი ინგლისურის კურსზე — აირჩიე მოზარდების ან ზრდასრულების კურსი.";
+  "დარეგისტრირდი ინგლისურის კურსზე — აირჩიე მოზარდების, ზრდასრულების ან ვიდეო კურსი.";
 
 export const metadata: Metadata = {
   title,
@@ -28,6 +28,13 @@ const options = [
     title: "ზრდასრულები",
     text: "ინგლისური ზრდასრულთათვის",
     age: "17 წლიდან",
+  },
+  {
+    href: "/register/video-course",
+    icon: <PiPlayCircleBold />,
+    title: "ვიდეო კურსი",
+    text: "ინგლისური ილიკოსთან — შენი ტემპით",
+    age: "18 წლიდან",
   },
 ];
 
@@ -52,7 +59,7 @@ export default function RegisterChooserPage() {
       </div>
 
       <main className="px-5 py-10 sm:py-14">
-        <div className="grid max-w-3xl gap-5 mx-auto sm:grid-cols-2">
+        <div className="grid max-w-5xl gap-5 mx-auto sm:grid-cols-2 lg:grid-cols-3">
           {options.map((o) => (
             <Link
               key={o.href}

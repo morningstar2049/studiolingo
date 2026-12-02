@@ -45,15 +45,6 @@ export const videoCoursePage = defineType({
         ),
     }),
     defineField({
-      name: "signupUrl",
-      title: "რეგისტრაციის ფორმის ბმული",
-      type: "url",
-      group: "general",
-      description:
-        "სად მიდის „დარეგისტრირდი“ ღილაკი — ამჟამად Google Forms-ის ბმული.",
-      validation: (rule) => rule.uri({ scheme: ["http", "https"] }),
-    }),
-    defineField({
       name: "lessonCount",
       title: "გაკვეთილების რაოდენობა",
       type: "number",

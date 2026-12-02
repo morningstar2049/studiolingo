@@ -1,23 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState , type ReactNode } from "react";
-import {
-  AiOutlineClose,
-  AiOutlineArrowRight,
-  AiOutlineDown,
-} from "react-icons/ai";
+import { AiOutlineClose, AiOutlineArrowRight } from "react-icons/ai";
 import { FaCheck } from "react-icons/fa";
 import InfoModal from "../InfoModal";
 import { fieldError, type FieldRules } from "@/lib/formValidation";
 import {
-  COUNTRIES,
   DEFAULT_COUNTRY,
-  OTHER_COUNTRY,
-  findCountry,
-  flagOf,
   intlPhone,
   intlPhoneError,
 } from "@/lib/phoneCountries";
+import IntlPhoneInput from "./IntlPhoneInput";
 import SchoolRules from "../SchoolRules";
 
 // Native registration form for the adult English courses. Submits straight into
@@ -308,59 +301,13 @@ export default function AdultRegistrationForm({
           ))}
         </select>
       ) : f.type === "intlPhone" ? (
-        (() => {
-          const country = findCountry(countryOf(f.id));
-          const isOther = country.iso === OTHER_COUNTRY;
-          return (
-            <div
-              className={`flex items-stretch overflow-hidden rounded-xl border bg-[#fff] transition-colors ${
-                errors[f.id]
-                  ? "border-[#e24b4a]"
-                  : "border-[#e3e7ec] focus-within:border-lingo-green"
-              }`}
-            >
-              {/* The visible box shows only flag + code; the native select on
-                  top of it opens the phone's own picker with full names. */}
-              <div className="relative flex items-center gap-1.5 pl-3 pr-2.5 border-r shrink-0 border-[#e3e7ec] bg-[#f7f9fb]">
-                <span className="text-[17px] leading-none">
-                  {flagOf(country.iso)}
-                </span>
-                <span className="text-[15px] text-lingo-black">
-                  {country.dial || "+"}
-                </span>
-                <AiOutlineDown className="text-[11px] text-[#6b7280]" />
-                <select
-                  aria-label="ქვეყნის კოდი"
-                  value={country.iso}
-                  onChange={(e) => set(`${f.id}:country`, e.target.value)}
-                  className="absolute inset-0 w-full h-full text-base opacity-0 cursor-pointer"
-                >
-                  {COUNTRIES.map((c) => (
-                    <option key={c.iso} value={c.iso}>
-                      {flagOf(c.iso)} {c.name}
-                      {c.dial ? ` ${c.dial}` : ""}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <input
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel-national"
-                value={values[f.id] || ""}
-                onChange={(e) => set(f.id, e.target.value)}
-                placeholder={
-                  isOther
-                    ? "+ ქვეყნის კოდი და ნომერი"
-                    : country.iso === DEFAULT_COUNTRY
-                      ? "555 123 456"
-                      : "ნომერი"
-                }
-                className="flex-1 min-w-0 px-3 py-2.5 text-base bg-transparent outline-none placeholder:text-[#9aa5b4]"
-              />
-            </div>
-          );
-        })()
+        <IntlPhoneInput
+          country={countryOf(f.id)}
+          onCountryChange={(iso) => set(`${f.id}:country`, iso)}
+          value={values[f.id] || ""}
+          onChange={(v) => set(f.id, v)}
+          invalid={!!errors[f.id]}
+        />
       ) : (
         <input
           type={f.type === "number" ? "text" : f.type}

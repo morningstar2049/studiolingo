@@ -18,7 +18,7 @@ export const revalidate = 60;
 
 // The self-paced video course. It is sold as one product rather than a
 // timetable, so this page does not use the course calculator the live courses
-// share. Sign-up goes to a Google Form for now instead of a form on the site.
+// share. Sign-up is its own page, /register/video-course, posting into a Google Form.
 //
 // Everything that changes over time — prices, the promo video, the lessons
 // already filmed, the FAQ — is edited in Sanity ("ვიდეო კურსის გვერდი"). The
@@ -31,7 +31,6 @@ const SAMPLE_VIDEO_ID = "lgKbPyt74kI";
 const EXTRA_MONTH = 80;
 const LESSONS = 20;
 const ACCESS_MONTHS = 4;
-const SIGNUP_URL = "https://forms.gle/eYCQNNBYKCmJA1RC6";
 
 // One resolved set of page values, Sanity first and code second. Called by both
 // generateMetadata and the page so the two can never disagree — a price in the
@@ -49,7 +48,6 @@ async function loadSettings() {
     extraMonth: doc?.extraMonthPrice ?? EXTRA_MONTH,
     lessonCount: doc?.lessonCount ?? LESSONS,
     accessMonths: doc?.accessMonths ?? ACCESS_MONTHS,
-    signupUrl: doc?.signupUrl ?? SIGNUP_URL,
     videoId: getYoutubeId(doc?.promoVideo) ?? PROMO_VIDEO_ID,
     sampleVideoId: getYoutubeId(doc?.sampleVideo) ?? SAMPLE_VIDEO_ID,
     lessons:
@@ -192,23 +190,16 @@ function Section({
   );
 }
 
-function SignUpButton({
-  href,
-  className = "",
-}: {
-  href: string;
-  className?: string;
-}) {
+// "დარეგისტრირდი" — goes to the registration page, like the other courses.
+function SignUpLink() {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+    <Link
+      href="/register/video-course"
       style={{ fontFeatureSettings: "'case' on" }}
-      className={`inline-flex items-center justify-center px-7 py-3 text-[15px] font-bold tracking-[0.04em] text-[#fff] transition-transform rounded-full bg-lingo-green hover:scale-105 ${className}`}
+      className="inline-flex items-center justify-center px-7 py-3 text-[15px] font-bold tracking-[0.04em] text-[#fff] transition-transform rounded-full bg-lingo-green hover:scale-105"
     >
       დარეგისტრირდი
-    </a>
+    </Link>
   );
 }
 
@@ -273,7 +264,7 @@ export default async function VideoCoursePage() {
             ))}
           </div>
           <div className="mt-7">
-            <SignUpButton href={s.signupUrl} />
+            <SignUpLink />
           </div>
         </div>
       </div>
@@ -373,7 +364,7 @@ export default async function VideoCoursePage() {
               <li>პროგრესის თვალყურის დევნება და შეხსენებები ელფოსტაზე</li>
             </ul>
             <div className="mt-6">
-              <SignUpButton href={s.signupUrl} />
+              <SignUpLink />
             </div>
           </div>
         </Section>

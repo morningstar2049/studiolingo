@@ -32,12 +32,15 @@ export default function SiteChrome() {
         <Navbar />
       </div>
       <MobileNavMenu />
-      {/* Not on registration pages (redundant), career pages (for teacher
-          candidates, not students) or the video course, which is sold on its
-          own and has nothing to do with enrolling in a live course. */}
-      {!pathname?.startsWith("/register") &&
-        !pathname?.startsWith("/career") &&
-        pathname !== "/courses/video-course" && <RegisterButton />}
+      {/* Not on registration pages (redundant) or career pages (for teacher
+          candidates, not students). On the video course page it skips the
+          chooser and opens that course's own form. */}
+      {pathname === "/courses/video-course" ? (
+        <RegisterButton href="/register/video-course" />
+      ) : (
+        !pathname?.startsWith("/register") &&
+        !pathname?.startsWith("/career") && <RegisterButton />
+      )}
       <MessengerButton />
     </>
   );

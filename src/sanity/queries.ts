@@ -531,7 +531,6 @@ export type VideoCourseFaqItem = { question?: string; answer?: string };
 export type VideoCoursePageDoc = {
   promoVideo?: string;
   sampleVideo?: string;
-  signupUrl?: string;
   lessonCount?: number;
   accessMonths?: number;
   price?: number;

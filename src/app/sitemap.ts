@@ -92,7 +92,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.6,
     },
-    ...["", "/teens", "/adults"].map((suffix) => ({
+    ...["", "/teens", "/adults", "/video-course"].map((suffix) => ({
       url: `${SITE_URL}/register${suffix}`,
       changeFrequency: "monthly" as const,
       priority: 0.6,
