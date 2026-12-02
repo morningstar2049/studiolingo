@@ -5,6 +5,12 @@ import { AiOutlineClose, AiOutlineArrowRight } from "react-icons/ai";
 import { FaCheck } from "react-icons/fa";
 import TermsModal from "./TermsModal";
 import { fieldError, type FieldRules } from "@/lib/formValidation";
+import {
+  DEFAULT_COUNTRY,
+  intlPhone,
+  intlPhoneError,
+} from "@/lib/phoneCountries";
+import IntlPhoneInput from "./IntlPhoneInput";
 
 // Native registration form that submits straight into the school's Google Form
 // (englishForTeens). Responses land in the same Google Form / linked Sheet.
@@ -17,8 +23,11 @@ const AGREE_VALUE =
 type Field = FieldRules & {
   id: string;
   label: string;
-  type: "text" | "tel" | "email" | "number" | "select";
+  // "intlPhone": country-code picker beside the number; Google receives the
+  // combined international number (see lib/phoneCountries).
+  type: "text" | "tel" | "email" | "number" | "select" | "intlPhone";
   options?: string[];
+  hint?: string;
 };
 
 const sections: { title: string; fields: Field[] }[] = [
@@ -62,6 +71,12 @@ const sections: { title: string; fields: Field[] }[] = [
         label: "მშობლის საკონტაქტო ნომერი",
         type: "tel",
         minDigits: 9,
+      },
+      {
+        id: "entry.1841984171",
+        label: "მშობლის WhatsApp ნომერი",
+        type: "intlPhone",
+        hint: "აირჩიეთ ქვეყანა და ჩაწერეთ ნომერი",
       },
       { id: "entry.1383942736", label: "მშობლის მოქმედი ელფოსტა", type: "email" },
     ],
@@ -169,6 +184,8 @@ export default function RegistrationForm({
     root.style.scrollBehavior = prev;
   };
 
+  const countryOf = (id: string) => values[`${id}:country`] || DEFAULT_COUNTRY;
+
   const set = (id: string, v: string) => {
     setValues((p) => ({ ...p, [id]: v }));
     if (errors[id])
@@ -183,7 +200,10 @@ export default function RegistrationForm({
     e.preventDefault();
     const errs: Record<string, string> = {};
     allFields.forEach((f) => {
-      const message = fieldError(values[f.id] ?? "", f);
+      const message =
+        f.type === "intlPhone"
+          ? intlPhoneError(countryOf(f.id), values[f.id] ?? "")
+          : fieldError(values[f.id] ?? "", f);
       if (message) errs[f.id] = message;
     });
     if (!agreed) errs[AGREE_ID] = "ეს ველი სავალდებულოა";
@@ -192,7 +212,14 @@ export default function RegistrationForm({
 
     setStatus("submitting");
     const fd = new FormData();
-    allFields.forEach((f) => fd.append(f.id, values[f.id]));
+    allFields.forEach((f) =>
+      fd.append(
+        f.id,
+        f.type === "intlPhone"
+          ? intlPhone(countryOf(f.id), values[f.id])
+          : values[f.id],
+      ),
+    );
     fd.append(AGREE_ID, AGREE_VALUE);
     // The Google Form has 4 pages (student → parent → course → final). Multi-page
     // forms drop every field after the first section unless pageHistory lists all
@@ -295,10 +322,29 @@ export default function RegistrationForm({
                   <div className="flex flex-col gap-4">
                     {section.fields.map((f) => (
                       <div key={f.id}>
-                        <label className="block mb-2 text-[14px] font-bold sm:text-base text-lingo-black">
+                        <label
+                          className={`block text-[14px] font-bold sm:text-base text-lingo-black ${
+                            f.hint ? "mb-1" : "mb-2"
+                          }`}
+                        >
                           {f.label}
                         </label>
-                        {f.type === "select" ? (
+                        {f.hint && (
+                          <p className="mb-2 text-[13px] sm:text-sm text-[#6b7280]">
+                            {f.hint}
+                          </p>
+                        )}
+                        {f.type === "intlPhone" ? (
+                          <IntlPhoneInput
+                            country={countryOf(f.id)}
+                            onCountryChange={(iso) =>
+                              set(`${f.id}:country`, iso)
+                            }
+                            value={values[f.id] || ""}
+                            onChange={(v) => set(f.id, v)}
+                            invalid={!!errors[f.id]}
+                          />
+                        ) : f.type === "select" ? (
                           <select
                             value={values[f.id] || ""}
                             onChange={(e) => set(f.id, e.target.value)}
