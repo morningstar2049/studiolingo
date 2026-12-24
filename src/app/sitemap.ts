@@ -30,6 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       "group-online",
       "group-onsite",
       "teenagers",
+      "video-course",
     ].map((slug) => ({
       url: `${SITE_URL}/courses/${slug}`,
       changeFrequency: "monthly" as const,
